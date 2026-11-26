@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: Sub,DejaVu Sans,54,&H00FFFFFF,&H00000000,&H80000000,0,1,4,1,2,80,80,70
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.30,0:00:05.60,Sub,This is the last of the batter in the pot.
+Dialogue: 0,0:00:07.30,0:00:13.45,Sub,From it comes the last injera of the batch: the ingocha.
+Dialogue: 0,0:00:14.30,0:00:22.90,Sub,It is smaller and a little thicker, with uneven edges and only a few eyes.
+Dialogue: 0,0:00:23.30,0:00:28.60,Sub,It isn't sold, and it's never served to guests.
+Dialogue: 0,0:00:30.30,0:00:35.70,Sub,In most Ethiopian homes, it belongs to the children.
+Dialogue: 0,0:00:37.30,0:00:42.60,Sub,Lifting it off the mitad, she doesn't add it to the stack.
+Dialogue: 0,0:00:44.30,0:00:51.90,Sub,She sets it aside, still warm, and waits for little hands.
+Dialogue: 0,0:00:52.30,0:00:59.78,Sub,It may be the smallest she makes all day, but it carries the most love.
+Dialogue: 0,0:01:00.30,0:01:08.34,Sub,By giving her children the last of everything, a mother shows they come first.
