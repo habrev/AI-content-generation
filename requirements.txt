@@ -1,0 +1,6 @@
+jsonschema>=4.10
+google-genai>=2.25
+gradio_client>=1.0
+imageio-ffmpeg>=0.5
+numpy>=1.26
+pillow>=10

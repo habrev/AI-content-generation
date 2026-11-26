@@ -1,0 +1,28 @@
+# Secrets: never upload
+.env
+.env.*
+
+# Local environment, caches and editor settings
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+.DS_Store
+.vscode/
+.claude/
+
+# Rebuilt by `make film`
+outputs/segments/
+outputs/film/mix.wav
+outputs/film/soundtrack.wav
+
+# Kaggle transfer files
+outputs/shots/kaggle_bundle_*.zip
+results.zip
+
+# Old takes, kept on this computer only
+history/
+outputs/narration/s05_not_for_guests.previous.wav
+outputs/narration/s05_not_for_guests.plural_take.wav
+outputs/narration/s05_not_for_guests.174553.wav
