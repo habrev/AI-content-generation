@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storyboard",
+  "description": "The contract between every pipeline stage. Rules that span several fields are checked in pipeline/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 1920
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 1920
+        }
+      }
+    },
+    "view_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "language",
+    "aspect_ratios",
+    "style",
+    "references",
+    "shots",
+    "music_cues",
+    "ducking",
+    "end_card",
+    "voice",
+    "image",
+    "video",
+    "character",
+    "score"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "narration",
+        "subtitles"
+      ],
+      "properties": {
+        "narration": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}$",
+          "description": "ISO 639 code"
+        },
+        "subtitles": {
+          "const": "en"
+        }
+      }
+    },
+    "aspect_ratios": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          "9:16",
+          "16:9"
+        ]
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "negative"
+      ],
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1
+        },
+        "negative": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reference image relative to the repository root; null until one exists"
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "duration_s",
+          "image_prompt",
+          "motion_prompt",
+          "references",
+          "seed",
+          "condition_on",
+          "narration"
+        ],
+        "properties": {
+          "condition_on": {
+            "$ref": "#/$defs/view_ids",
+            "minItems": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "duration_s": {
+            "type": "number",
+            "minimum": 2,
+            "maximum": 15
+          },
+          "image_prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "motion_prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            }
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "narration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "subtitle_en"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subtitle_en": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "camera": {
+            "enum": [
+              "push_in",
+              "pull_out",
+              "pan_left",
+              "pan_right"
+            ]
+          },
+          "seed_by_ratio": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "9:16": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "16:9": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "crop_by_ratio": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "9:16": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "left, top, size as fractions of the keyframe"
+              },
+              "16:9": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "left, top, size as fractions of the keyframe"
+              }
+            }
+          }
+        }
+      }
+    },
+    "music_cues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "start_s",
+          "end_s",
+          "prompt",
+          "gain_db"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 0
+          }
+        }
+      }
+    },
+    "ducking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reduction_db",
+        "attack_ms",
+        "release_ms"
+      ],
+      "properties": {
+        "reduction_db": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 30
+        },
+        "attack_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "release_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "end_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_s",
+        "text_en",
+        "text_local"
+      ],
+      "properties": {
+        "duration_s": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 10
+        },
+        "text_en": {
+          "type": "string",
+          "pattern": "\\bAI\\b"
+        },
+        "text_local": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "name",
+        "style"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "keyframe_sizes",
+        "reference_views"
+      ],
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyframe_sizes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "9:16",
+            "16:9"
+          ],
+          "properties": {
+            "9:16": {
+              "$ref": "#/$defs/size"
+            },
+            "16:9": {
+              "$ref": "#/$defs/size"
+            }
+          }
+        },
+        "reference_views": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "seed",
+              "width",
+              "height",
+              "from",
+              "prompt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "seed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 256,
+                "maximum": 511,
+                "description": "Below 512 so the view can be used as a reference input"
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 256,
+                "maximum": 511
+              },
+              "from": {
+                "$ref": "#/$defs/view_ids"
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "sizes",
+        "num_frames",
+        "fps",
+        "steps",
+        "guidance_scale",
+        "dtype",
+        "prompt_suffix",
+        "negative_prompt",
+        "priority"
+      ],
+      "properties": {
+        "dtype": {
+          "enum": [
+            "float16",
+            "bfloat16"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sizes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "9:16",
+            "16:9"
+          ],
+          "properties": {
+            "9:16": {
+              "$ref": "#/$defs/size"
+            },
+            "16:9": {
+              "$ref": "#/$defs/size"
+            }
+          }
+        },
+        "num_frames": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 121
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "guidance_scale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "prompt_suffix": {
+          "type": "string"
+        },
+        "negative_prompt": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "prompt",
+        "duration_s",
+        "steps",
+        "guidance_scale",
+        "seeds",
+        "chosen"
+      ],
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_s": {
+          "type": "number",
+          "minimum": 10
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "guidance_scale": {
+          "type": "number"
+        },
+        "seeds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "chosen": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

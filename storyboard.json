@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "title": "Ingocha",
+  "language": {
+    "narration": "am",
+    "subtitles": "en"
+  },
+  "aspect_ratios": [
+    "9:16",
+    "16:9"
+  ],
+  "style": {
+    "image": "Naturalistic documentary close-up, warm soft light, real food textures. Keep the main action inside the central square so it works in both 9:16 and 16:9. Leave the lower fifth free of key detail for subtitles.",
+    "negative": "real or famous people, children's faces, text, captions, logos, watermarks, extra or deformed fingers, plastic-looking food, wheat pancakes, crepes"
+  },
+  "voice": {
+    "model": "gemini-3.8-flash-tts",
+    "name": "Sulafat",
+    "style": "warm, unhurried and intimate, like telling a family story"
+  },
+  "image": {
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "keyframe_sizes": {
+      "9:16": { "width": 576, "height": 1024 },
+      "16:9": { "width": 1024, "height": 576 }
+    },
+    "reference_views": [
+      {
+        "id": "front",
+        "seed": 11,
+        "width": 480,
+        "height": 480,
+        "from": [],
+        "prompt": "Character reference portrait of one woman, head and shoulders, facing the camera directly, neutral relaxed expression, even soft light, plain light grey background."
+      },
+      {
+        "id": "three_quarter",
+        "seed": 12,
+        "width": 480,
+        "height": 480,
+        "from": ["front"],
+        "prompt": "The same woman as in image 0, head and shoulders, turned three-quarters so the mole on her left cheek is visible, neutral expression, even soft light, plain light grey background."
+      },
+      {
+        "id": "half_body",
+        "seed": 13,
+        "width": 480,
+        "height": 480,
+        "from": ["front"],
+        "prompt": "The same woman as in image 0, shown from the waist up with both hands visible and relaxed, full view of her dress and shawl, even soft light, plain light grey background."
+      },
+      {
+        "id": "setting",
+        "seed": 14,
+        "width": 480,
+        "height": 480,
+        "from": [],
+        "prompt": "Style and setting reference with no people: a home kitchen with a large round dark clay griddle, a worn clay pot of pale grey-brown batter, and a stack of thin soft round grey-brown Ethiopian flatbreads covered in many small holes."
+      }
+    ]
+  },
+  "video": {
+    "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+    "sizes": {
+      "9:16": { "width": 576, "height": 1024 },
+      "16:9": { "width": 1024, "height": 576 }
+    },
+    "num_frames": 121,
+    "fps": 24,
+    "steps": 30,
+    "guidance_scale": 5.0,
+    "dtype": "float16",
+    "prompt_suffix": "Slow, natural, realistic motion. Faces, hands, clothing and objects keep the same appearance as in the first frame.",
+    "negative_prompt": "static, blurred details, overexposed, subtitles, text, watermark, deformed hands, extra fingers, distorted face, face changing, morphing objects",
+    "priority": [
+      "s09_reach",
+      "s10_first",
+      "s07_lift",
+      "s08_set_aside",
+      "s01_last_batter",
+      "s03_pour",
+      "s04_small",
+      "s06_children",
+      "s05_not_for_guests"
+    ]
+  },
+  "character": {
+    "id": "mother",
+    "description": "The mother, an invented woman who is not based on any real person: Ethiopian, early thirties, warm medium-brown skin, oval face, high cheekbones, dark brown almond-shaped eyes, one small mole on her left cheek, black hair in fine front-to-back cornrow braids that loosen into soft curls at the nape, small round gold stud earrings, a long-sleeved rust-red cotton dress, and a white netela shawl with a thin green border over her shoulders."
+  },
+  "references": [
+    {
+      "id": "batter",
+      "description": "A little pale grey-beige teff batter left in a wide, worn clay pot, with streaks on its sides.",
+      "path": null
+    },
+    {
+      "id": "mitad",
+      "description": "A large round clay griddle (mitad) with a dark, smooth, well-used surface and a domed lid.",
+      "path": null
+    },
+    {
+      "id": "injera",
+      "description": "A full-size round, thin, soft grey-brown teff injera; the top is covered in many small holes.",
+      "path": null
+    },
+    {
+      "id": "ingocha",
+      "description": "The ingocha: a teff injera much smaller than a full-size one, a little thicker, with uneven edges and only a few holes (eyes).",
+      "path": null
+    },
+    {
+      "id": "kitchen",
+      "description": "A modest, warm home kitchen: earth-toned walls, soft window light from the left.",
+      "path": null
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01_last_batter",
+      "camera": "push_in",
+      "duration_s": 7,
+      "image_prompt": "The mother leans over a clay pot with only a little teff batter left at the bottom, looking into it. Medium close-up, her face and the inside of the pot both visible.",
+      "motion_prompt": "Slow push-in toward the remaining batter.",
+      "references": [
+        "batter",
+        "kitchen"
+      ],
+      "seed": 2001,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "ይህ በእቃው ውስጥ የቀረው የመጨረሻው ሊጥ ነው።",
+        "subtitle_en": "This is the last of the batter in the pot."
+      }
+    },
+    {
+      "id": "s03_pour",
+      "camera": "push_in",
+      "duration_s": 7,
+      "image_prompt": "The mother pours the last batter onto the mitad as a small round, her eyes on the griddle. Three-quarter view with her face, her hands and the small circle of batter visible.",
+      "motion_prompt": "A short pour makes a small circle; the rest of the griddle stays bare.",
+      "references": [
+        "batter",
+        "mitad"
+      ],
+      "seed": 2003,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "ከዚህም የመጨረሻዋ እንጀራ፣ እንጎቻ ትጋገራለች።",
+        "subtitle_en": "From it comes the last injera of the batch: the ingocha."
+      }
+    },
+    {
+      "id": "s04_small",
+      "camera": "pan_left",
+      "duration_s": 9,
+      "image_prompt": "The cooked ingocha beside a full-size injera, showing that it is smaller and thicker, with uneven edges and few eyes.",
+      "motion_prompt": "The camera glides from the full-size injera to the ingocha and moves closer along its edge.",
+      "references": [
+        "ingocha",
+        "injera"
+      ],
+      "seed": 2004,
+      "condition_on": ["setting"],
+      "narration": {
+        "text": "ከሌሎቹ ታንሳለች፤ ትንሽ ወፈር ትላለች፤ ጠርዟ ያልተስተካከለ፣ ዓይኖቿም ጥቂት ናቸው።",
+        "subtitle_en": "It is smaller and a little thicker, with uneven edges and only a few eyes."
+      }
+    },
+    {
+      "id": "s05_not_for_guests",
+      "camera": "pan_right",
+      "duration_s": 7,
+      "image_prompt": "The ingocha resting alone, apart from a tray of full-size injera prepared for serving. No people.",
+      "motion_prompt": "The tray is carried out of frame while the ingocha stays where it is.",
+      "references": [
+        "ingocha",
+        "injera",
+        "kitchen"
+      ],
+      "seed": 2005,
+      "condition_on": ["setting"],
+      "narration": {
+        "text": "አትሸጥም፤ ለእንግዳም አትቀርብም።",
+        "subtitle_en": "It isn't sold, and it's never served to guests."
+      }
+    },
+    {
+      "id": "s06_children",
+      "camera": "push_in",
+      "duration_s": 7,
+      "image_prompt": "Small children's hands resting on the edge of a low table in the kitchen. No faces.",
+      "motion_prompt": "The little fingers tap and shift as the children wait.",
+      "references": [
+        "kitchen"
+      ],
+      "seed": 2006,
+      "condition_on": ["setting"],
+      "narration": {
+        "text": "በብዙ የኢትዮጵያ ቤቶች እንጎቻ የልጆች ናት።",
+        "subtitle_en": "In most Ethiopian homes, it belongs to the children."
+      }
+    },
+    {
+      "id": "s07_lift",
+      "camera": "pull_out",
+      "duration_s": 7,
+      "image_prompt": "The mother lifts the ingocha off the mitad on a flat woven mat, a stack of full-size injera behind her. Medium shot, her face visible in three-quarter view.",
+      "motion_prompt": "The ingocha moves from the mitad, passing the stack without stopping.",
+      "references": [
+        "ingocha",
+        "mitad",
+        "injera"
+      ],
+      "seed": 2007,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "ከምጣዱ ስታነሳት ከሌሎቹ ጋር አትደርባትም።",
+        "subtitle_en": "Lifting it off the mitad, she doesn't add it to the stack."
+      }
+    },
+    {
+      "id": "s08_set_aside",
+      "camera": "push_in",
+      "duration_s": 8,
+      "image_prompt": "The mother sets the warm, steaming ingocha by itself on a small woven mat and looks toward the doorway with a slight smile. Medium close-up, her face visible.",
+      "motion_prompt": "The hand lets go and rests beside it as steam rises.",
+      "references": [
+        "ingocha",
+        "kitchen"
+      ],
+      "seed": 2008,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "ሙቅ እንዳለች ለብቻዋ ታስቀምጣታለች፤ ትናንሽ እጆችንም ትጠብቃለች።",
+        "subtitle_en": "She sets it aside, still warm, and waits for little hands."
+      }
+    },
+    {
+      "id": "s09_reach",
+      "crop_by_ratio": { "16:9": [0.165, 0.29, 0.67] },
+      "seed_by_ratio": { "16:9": 3109 },
+      "camera": "push_in",
+      "duration_s": 8,
+      "image_prompt": "Small children's hands reach for the warm ingocha while the mother, behind it, watches them with a gentle smile. Her face is visible; of the children only hands and forearms are in frame.",
+      "motion_prompt": "The little hands enter the frame, take the ingocha and gently tear it to share.",
+      "references": [
+        "ingocha",
+        "kitchen"
+      ],
+      "seed": 2009,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "ቀኑን ሙሉ ከጋገረችው ሁሉ ትንሿ ብትሆንም፣ ትልቁን ፍቅር ትይዛለች።",
+        "subtitle_en": "It may be the smallest she makes all day, but it carries the most love."
+      }
+    },
+    {
+      "id": "s10_first",
+      "crop_by_ratio": { "16:9": [0.03, 0.08, 0.9] },
+      "seed_by_ratio": { "16:9": 3110 },
+      "camera": "pull_out",
+      "duration_s": 9,
+      "image_prompt": "In the foreground a completely empty, scraped-clean clay pot, tilted toward the camera so its bare dry bottom is clearly visible, with no batter inside; beyond it the mother smiles softly as small children's hands hold pieces of ingocha beside her. Of the children only hands and forearms are in frame.",
+      "motion_prompt": "Focus shifts slowly from the empty pot to the hands, then holds as the light warms.",
+      "references": [
+        "ingocha",
+        "kitchen"
+      ],
+      "seed": 2010,
+      "condition_on": ["front", "three_quarter", "half_body", "setting"],
+      "narration": {
+        "text": "የሁሉንም መጨረሻ ለልጆቿ በመስጠት፣ እናት እነሱ እንደሚቀድሙ ታሳያለች።",
+        "subtitle_en": "By giving her children the last of everything, a mother shows they come first."
+      }
+    }
+  ],
+  "music_cues": [
+    {
+      "id": "m01_quiet",
+      "start_s": 0,
+      "end_s": 23,
+      "gain_db": -12,
+      "prompt": "Original instrumental: sparse, patient solo plucked lyre inspired by the Ethiopian krar, slow and intimate, no vocals."
+    },
+    {
+      "id": "m02_waiting",
+      "start_s": 23,
+      "end_s": 52,
+      "gain_db": -12,
+      "prompt": "Same theme and key: stay gentle and tender, with a light pulse that suggests waiting, no vocals."
+    },
+    {
+      "id": "m03_love",
+      "start_s": 52,
+      "end_s": 74,
+      "gain_db": -10,
+      "prompt": "Same theme and key: fuller and warm, a bowed string inspired by the masenqo joins the lyre, resolving softly on the end card, no vocals."
+    }
+  ],
+  "score": {
+    "model": "ACE-Step/Ace-Step-v1.5",
+    "prompt": "instrumental, solo plucked lyre, ethiopian inspired, pentatonic, bowed string, warm, tender, gentle, slow, intimate, sparse, cinematic, acoustic, no vocals",
+    "duration_s": 74,
+    "steps": 8,
+    "guidance_scale": 7.0,
+    "seeds": [101, 202, 303],
+    "chosen": null
+  },
+  "ducking": {
+    "reduction_db": 10,
+    "attack_ms": 150,
+    "release_ms": 600
+  },
+  "end_card": {
+    "duration_s": 5,
+    "text_en": "This film was made with AI.",
+    "text_local": "ይህ ፊልም የተሠራው በሰው ሠራሽ አስተውሎት (AI) ነው።"
+  }
+}
